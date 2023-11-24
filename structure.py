@@ -28,7 +28,7 @@ class Structure:
                     values[v] = d
                 range_.values = values
         
-        return Structure(id_, data["bits"], ranges, data.get("start", 0))
+        return Structure(id_, int(data["bits"]), ranges, data.get("start", 0))
 
     def getSortedRanges(self) -> list[Range]:
         ranges = self.ranges.values()
