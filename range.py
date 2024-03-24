@@ -18,6 +18,7 @@ class Range:
         self.description = description
         self.values = values
         self.dependsOn = dependsOn
+        self.lastValueY = -1
     
     @property
     def bits(self) -> int:
