@@ -23,6 +23,7 @@ class Config:
     VALUES_GAP = 5
     ARROW_LABEL_DISTANCE = 5
     FORCE_DESCS_ON_SIDE = False
+    LEFT_LABELS = False
     WIDTH = 1200
     HEIGHT = 800
     
