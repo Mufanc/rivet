@@ -1,5 +1,7 @@
 from __future__ import annotations
+
 from range import Range
+
 
 class Structure:
     def __init__(self,

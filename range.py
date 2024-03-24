@@ -1,5 +1,7 @@
 from __future__ import annotations
+
 from typing import Union
+
 
 class Range:
     def __init__(self,

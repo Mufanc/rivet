@@ -1,6 +1,8 @@
 from __future__ import annotations
-from bs4 import BeautifulSoup
+
 from typing import TYPE_CHECKING
+
+from bs4 import BeautifulSoup
 
 if TYPE_CHECKING:
     from io import TextIOWrapper

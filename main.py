@@ -3,6 +3,7 @@ import os
 
 from schema import InstructionSetSchema
 
+
 description = """Examples:
     - Default theme (black on white):
         python main.py schema.xml -o out.jpg
@@ -16,6 +17,7 @@ description = """Examples:
     - Transparent background:
         python main.py schema.xml -o out.png -c transparent.json
 """
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=description, formatter_class=argparse.RawTextHelpFormatter)
