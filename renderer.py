@@ -15,17 +15,14 @@ if TYPE_CHECKING:
 
 
 class Renderer:
-    WIDTH = 1200
-    HEIGHT = 800
-    
     def __init__(self, config: Config, display: bool = False) -> None:
         self.config = config
         self.display = display
         pygame.init()
         if self.display:
-            self.win = pygame.display.set_mode([Renderer.WIDTH, Renderer.HEIGHT])
+            self.win = pygame.display.set_mode([self.config.WIDTH, self.config.HEIGHT])
         
-        self.surf = pygame.Surface([Renderer.WIDTH, Renderer.HEIGHT], pygame.SRCALPHA)
+        self.surf = pygame.Surface([self.config.WIDTH, self.config.HEIGHT], pygame.SRCALPHA)
         self.font = pygame.font.SysFont(self.config.DEFAULT_FONT_FAMILY, self.config.DEFAULT_FONT_SIZE)
         self.italicFont = pygame.font.SysFont(self.config.ITALIC_FONT_FAMILY, self.config.ITALIC_FONT_SIZE, italic=True)
         
@@ -79,7 +76,13 @@ class Renderer:
                 pygame.draw.line(self.surf, borderCol, [bitX, bitsY], [bitX, bitsY + bitH])
         
         ranges = struct.getSortedRanges()
-        descX = ox + max(0, (struct.bits-12) * bitW)
+        
+        if self.config.FORCE_DESCS_ON_SIDE:
+            descX = self.margins[3] + structures["main"].bits * bitW
+        
+        else:
+            descX = ox + max(0, (struct.bits-12) * bitW)
+        
         descY = bitsY + bitH * 2
         
         # Names + simple descriptions
