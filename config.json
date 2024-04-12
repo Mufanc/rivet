@@ -19,6 +19,7 @@
     "valuesGap": 5,
     "arrowLabelDistance": 5,
     "forceDescsOnSide": false,
+    "leftLabels": false,
     "width": 1200,
     "height": 800
 }
